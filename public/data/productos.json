@@ -1,0 +1,57 @@
+// [
+//     {
+//         "id": 1,
+//         "nombre": "Perforadora",
+//         "precio": 45000,
+//         "stock": 15,
+//         "imagen": "/imagenes/perforadora.png",
+//         "destacado": true,
+//         "detalle": "Maquina perforadora de alta potencia, ideal para trabajos de construcción y bricolaje."
+
+//     },
+//     {
+//         "id": 2,
+//         "nombre": "Martillo",
+//         "precio": 12000,
+//         "stock": 25,
+//         "imagen": "/imagenes/martillo.png",
+//         "destacado": false,
+//         "detalle": "Martillo de acero con mango de madera, ideal para trabajos de construcción y carpintería."
+//     },
+//     {
+//         "id": 3,
+//         "nombre": "Alicate",
+//         "precio": 15000,
+//         "stock": 50,
+//         "imagen": "/imagenes/alicate.png",
+//         "destacado": false,
+//         "detalle": "Alicate de corte, ideal para trabajos de electrónica y reparaciones."
+//     },    
+//     {
+//         "id": 4,
+//         "nombre": "Llave",
+//         "precio": 25000,
+//         "stock": 20,
+//         "imagen": "/imagenes/llave.png",
+//         "destacado": false,
+//         "detalle": "Llave de tuerca, ideal para trabajos de construcción y reparaciones."
+//     },
+//     {
+//         "id": 5,
+//         "nombre": "Metro",
+//         "precio": 15000,
+//         "stock": 50,
+//         "imagen": "/imagenes/metro.png",
+//         "destacado": true,
+//         "detalle": "Metro de acero, ideal para trabajos de construcción y carpintería."
+//     },
+//     {
+//         "id": 6,
+//         "nombre": "Serrucho",
+//         "precio": 15000,
+//         "stock": 50,
+//         "imagen": "/imagenes/serrucho.png",
+//         "destacado": true,
+//         "detalle": "Serrucho de acero, ideal para trabajos de construcción y carpintería."
+//     }
+// ]

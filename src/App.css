@@ -1,0 +1,120 @@
+/* =========================
+VARIABLES GLOBALES
+========================= */
+
+:root {
+
+  /* COLOR PRINCIPAL */
+  --primary-color: #EEFF00;
+
+  /* COLORES SECUNDARIOS */
+  --secondary-color: #1E1E1E;
+  --background-color: #111111;
+
+  /* TEXTOS */
+  --text-color: #F5F5F5;
+  --text-dark: #000000;
+
+  /* EFECTOS Y DETALLES */
+  --hover-color: #B7FF00;
+  --border-color: #444444;
+
+  /* SOMBRAS */
+  --shadow-color: rgba(0, 0, 0, 0.4);
+
+  /* TIPOGRAFÍA */
+  --font-primary: 'Arial', sans-serif;
+
+  /* ESPACIADOS */
+  --spacing-small: 8px;
+  --spacing-medium: 16px;
+  --spacing-large: 32px;
+
+  /* BORDES */
+  --border-radius: 10px;
+
+  /* TRANSICIONES */
+  --transition: all 0.3s ease;
+}
+
+/* =========================
+ESTILOS GLOBALES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-primary);
+}
+
+/* =========================
+EJEMPLOS DE USO
+========================= */
+
+button {
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+  border: none;
+  padding: var(--spacing-small) var(--spacing-medium);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button:hover {
+  background-color: var(--hover-color);
+}
+
+header {
+  background-color: var(--secondary-color);
+  padding: var(--spacing-medium);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--primary-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+a:hover {
+  color: var(--primary-color);
+}
+
+.itemListContainer {
+  display: 'flex'; 
+  gap: '20px';
+  justify-content: 'center';
+  align-items: 'center';
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 14px;
+  font-family: var(--font-primary);
+  line-height: normal;
+}
+
+.btn:hover {
+  background-color: var(--hover-color);
+  color: var(--text-dark);
+}
