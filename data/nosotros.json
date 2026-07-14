@@ -1,0 +1,23 @@
+// [
+//     {
+//         "id": 1,
+//         "nombre": "Jorge Lopez",
+//         "rol": "Gerente General",
+//         "linkedinURL": "jorge.lopez@empresa.com",
+//         "fotoURL": "/imagenes/hombre1.jpg"
+//     },
+//     {
+//         "id": 2,
+//         "nombre": "Carla Martinez",
+//         "rol": "Coordinadora de Ventas",
+//         "linkedinURL": "carla.martinez@empresa.com",
+//         "fotoURL": "/imagenes/mujer1.jpg"
+//     },
+//     {
+//         "id": 3,
+//         "nombre": "Mateo Gonzalez",
+//         "rol": "Técnico de Soporte",
+//         "linkedinURL": "mateo.gonzalez@empresa.com",
+//         "fotoURL": "/imagenes/hombre2.jpg"
+//     }
+// ]
