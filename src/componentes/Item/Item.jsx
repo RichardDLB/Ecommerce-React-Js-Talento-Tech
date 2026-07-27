@@ -1,32 +1,25 @@
 import { useState } from 'react';
-import { useCart } from '../../context/ContextCarrito.jsx'; // Importamos el hook useCart
+import { useCart } from '../../context/ContextCarrito.jsx';
 import { Link } from 'react-router-dom';
+
+// Importamos su propio módulo de estilos local
+import styles from './Item.module.css';
 
 export function Item({ id, nombre, precio, stock, imagen, categoria }) {
 
-    // Creamos el objeto producto a partir de las props
     const producto = { id, nombre, precio, stock, imagen, categoria };
-    // Traemos la función del contexto
     const [cantidad, setCantidad] = useState(1);
-    // Obtenemos la cantidad YA existente en el carrito desde el contexto
-
     const [esFavorito, setEsFavorito] = useState(false);
 
     const incrementar = () => {
-        if (cantidad < stock) {
-            setCantidad(cantidad + 1);
-        }
+        if (cantidad < stock) setCantidad(cantidad + 1);
     };
 
     const decrementar = () => {
-        if (cantidad > 1) {
-            setCantidad(cantidad - 1);
-        }
+        if (cantidad > 1) setCantidad(cantidad - 1);
     };
 
-    // Lógica del Carrito
     const { addToCart, getCantidadActual } = useCart();
-
     const cantidadActual = getCantidadActual(producto.id);
 
     const handleAddToCart = () => {
@@ -38,63 +31,64 @@ export function Item({ id, nombre, precio, stock, imagen, categoria }) {
         setEsFavorito(!esFavorito);
     };
 
-    // 1. FUNCIÓN PARA CONTROLAR EL ORIGEN DE LA IMAGEN
     const obtenerRutaImagen = () => {
-        if (!imagen) return ""; // Si no hay imagen, evita errores
-
-        // Si empieza con http (Imgbb/Firebase), la usamos directo
-        if (imagen.startsWith('http')) {
-            return imagen;
-        }
-
-        // Si es una ruta local de la carpeta public (JSON viejo)
+        if (!imagen) return "";
+        if (imagen.startsWith('http')) return imagen;
         return `${import.meta.env.BASE_URL}${imagen.replace(/^\//, '')}`;
     };
 
-    console.log("Cantidad actual:", cantidadActual);
     let mensaje = null;
-
     if (cantidadActual > 0) {
-        mensaje = (
-            <p>En 🛒 {cantidadActual}</p>
-        );
+        mensaje = <p className={styles.detalles}>En 🛒 {cantidadActual}</p>;
     }
 
     return (
-        <div className="card-producto">
-            <h3>{nombre}</h3>
-            <p>Precio: ${precio}</p>
-            <p>Categoría: {categoria}</p>
-            <p>Stock disponible: {stock}</p>
-            {/* 2. REEMPLAZO DE LA ETIQUETA IMAGEN USANDO LA FUNCIÓN PROTECTORA */}
-            <div>
+        <div className={styles.card}>
+
+            {/* Imagen */}
+            <div className={styles.imagenContenedor}>
                 {imagen ? (
                     <img
                         src={obtenerRutaImagen()}
                         alt={nombre}
-                        style={{ width: "220px", height: "220px", objectFit: "cover", borderRadius: "20px" }}
+                        className={styles.imagen}
                     />
                 ) : (
-                    <div style={{ width: "220px", height: "220px", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "#eee", borderRadius: "20px" }}>
-                        <span>Sin imagen</span>
-                    </div>
+                    <span>Sin imagen</span>
                 )}
             </div>
+
+            {/* Información */}
+            <div className={styles.info}>
+                <h3 className={styles.titulo}>{nombre}</h3>
+                <p className={styles.precio}>${precio}</p>
+                <p className={styles.detalles}>Categoría: {categoria}</p>
+                <p className={styles.detalles}>Stock disponible: {stock}</p>
+
+                <div className={styles.favoritoLink}>
+                    <span style={{ cursor: "pointer" }} onClick={marcarComoFavorito}>
+                        {esFavorito ? '⭐' : '☆'} Favorito
+                    </span>
+                    <Link to={`/productos/${id}`} className={styles.linkDetalle}>
+                        Ver Detalle
+                    </Link>
+                </div>
+            </div>
+
+            {/* Contador de unidades */}
+            <div className={styles.contador}>
+                <button onClick={decrementar} className="btn" style={{ padding: '2px 8px' }}>-</button>
+                <p className={styles.contadorTexto}>{cantidad}</p>
+                <button onClick={incrementar} className="btn" style={{ padding: '2px 8px' }}>+</button>
+            </div>
+
+            {/* Botón de acción */}
             <div>
-                <span style={{ cursor: "pointer", margin: "5px" }} onClick={marcarComoFavorito}> {esFavorito ? '⭐' : '☆'} Favoritos </span>
-                <Link to={`/productos/${id}`}>Ver Detalle</Link>
+                <button onClick={handleAddToCart} className={`btn ${styles.btnAgregar}`}>
+                    Agregar {cantidad} al carrito
+                </button>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '10px 0' }}>
-                <button onClick={decrementar}>-</button>
-                <p style={{
-                    margin: '0 15px', fontWeight: 'bold'
-                }}>{cantidad}</p>
-                <button onClick={incrementar}>+</button>
-            </div>
-            <button onClick={handleAddToCart}>
-                {/* --- Esto es siempre de a uno --- */}
-                Agregar {cantidad} al carrito
-            </button>
+
             {mensaje}
         </div>
     );

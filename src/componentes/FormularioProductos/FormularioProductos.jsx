@@ -1,6 +1,6 @@
 // En src/componentens/FormularioProducto/FormularioProducto
 // Por ahora, es un componente súper simple. Solo muestra el HTML.
-export function FormularioProductos({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, modoEdicion, loading }) {
+export function FormularioProductos({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, modoEdicion, loading, manejarCancelar }) {
 
     const formStyle = {
         display: 'flex',
@@ -8,26 +8,12 @@ export function FormularioProductos({ datosForm, manejarCambio, manejarEnvio, ma
         maxWidth: '24rem',
         margin: '3rem auto',
         padding: '1.5rem',
-        border: '1px solid #ddd',
+        border: '2px solid var(--primary-color, #ffd700)',
         borderRadius: '8px',
-        gap: '16px'
+        gap: '16px',
+        textAlign: 'center' /* Centra títulos y textos */
     };
 
-    const listStyle = {
-        listStyleType: 'none', // Quita los puntos
-        padding: 0,
-        margin: '2rem 0',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', // Ordena en filas responsivas
-        gap: '20px'
-    };
-
-    const cardStyle = {
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        padding: '16px',
-        backgroundColor: '#f9f9f9'
-    };
 
     return (
         <form style={formStyle} onSubmit={manejarEnvio}>
@@ -109,7 +95,7 @@ export function FormularioProductos({ datosForm, manejarCambio, manejarEnvio, ma
             </div>
             {/* Detalle */}
             <div>
-                <label htmlFor="detalle">Detalle / Descripción:</label>
+                <label htmlFor="detalle">Descripción:</label>
                 <textarea
                     id="detalle"
                     placeholder="Escribe una descripción detallada aquí..."
@@ -132,9 +118,24 @@ export function FormularioProductos({ datosForm, manejarCambio, manejarEnvio, ma
                     required={!modoEdicion}
                 />
             </div>
-            <button type="submit" disabled={loading}>
-                {loading ? 'Procesando...' : modoEdicion ? 'Actualizar Producto' : 'Agregar Producto'}
-            </button>
+
+
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', marginTop: '16px' }}>
+                <button type="submit" disabled={loading} className="btn">
+                    {loading
+                        ? 'Procesando...'
+                        : (modoEdicion ? 'Guardar Cambios' : 'Agregar Producto')
+                    }
+                </button>
+
+                <button
+                    type="button"
+                    onClick={manejarCancelar}
+                    className="btn"
+                >
+                    Cancelar
+                </button>
+            </div>
         </form>
     );
 }

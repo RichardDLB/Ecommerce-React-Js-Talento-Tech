@@ -1,14 +1,14 @@
-// src/componentes/Gestion/Gestion.jsx
+// src/componentes/Gestion/GestionProductos.jsx
 import React, { useState, useEffect } from 'react';
 import { db } from '../../firebase/config';
 import { collection, getDocs, deleteDoc, updateDoc, doc, addDoc } from "firebase/firestore";
 import { FormularioProductos } from '../FormularioProductos/FormularioProductos';
 
+// Importación del módulo CSS con la nueva nomenclatura
+import styles from './GestionProductos.module.css';
 
-const Gestion = () => {
-
+const GestionProductos = () => {
     const [cargando, setCargando] = useState(false);
-
     const [productos, setProductos] = useState([]);
 
     const estadoInicialForm = {
@@ -23,16 +23,11 @@ const Gestion = () => {
     };
 
     const [datosForm, setDatosForm] = useState(estadoInicialForm);
-
     const [imagenFile, setImagenFile] = useState(null);
-
     const [productoAEditar, setProductoAEditar] = useState(null);
-
 
     const manejarCambio = (evento) => {
         const { name, value, type, checked } = evento.target;
-
-        // Manejo especial si tienes un checkbox para "destacado"
         setDatosForm({
             ...datosForm,
             [name]: type === 'checkbox' ? checked : value
@@ -43,21 +38,17 @@ const Gestion = () => {
         setImagenFile(evento.target.files[0]);
     };
 
-
     const manejarEditar = (producto) => {
         setProductoAEditar(producto);
         setDatosForm(producto);
-    }
+    };
 
     const modoEdicion = productoAEditar !== null;
 
     const manejarEnvio = async (evento) => {
         evento.preventDefault();
-
-        // 1. Usamos directamente 'productoAEditar' para saber con certeza si estamos editando
         const esEdicion = productoAEditar !== null;
 
-        // VALIDACIÓN LOGICA CORRECTA
         if (!imagenFile && !esEdicion) {
             alert("Por favor, selecciona una imagen para el producto.");
             return;
@@ -65,9 +56,8 @@ const Gestion = () => {
 
         try {
             setCargando(true);
-            let urlImagenFinal = datosForm.imagen; // Mantiene la URL existente si estamos editando
+            let urlImagenFinal = datosForm.imagen;
 
-            // 2. SUBIDA CONDICIONAL
             if (imagenFile) {
                 console.log("Subiendo nueva imagen a Imgbb...");
                 const apiKey = '749b450447c2696c0825b7dec23c46ff';
@@ -89,7 +79,6 @@ const Gestion = () => {
                 }
             }
 
-            // 3. PREPARAR EL OBJETO
             const productoCompleto = {
                 id: Number(datosForm.id),
                 nombre: datosForm.nombre,
@@ -101,7 +90,6 @@ const Gestion = () => {
                 imagen: urlImagenFinal
             };
 
-            // 4. DETERMINAR ACCIÓN USANDO LA VARIABLE LOCAL FIABLE
             if (esEdicion) {
                 console.log('Actualizando producto en Firebase...');
                 const docRef = doc(db, "productos", productoAEditar.firebaseId);
@@ -114,7 +102,6 @@ const Gestion = () => {
                 alert("¡Producto agregado con éxito!");
             }
 
-            // 5. LIMPIEZA TOTAL
             await cargarProductos();
             setDatosForm(estadoInicialForm);
             setImagenFile(null);
@@ -129,33 +116,33 @@ const Gestion = () => {
     };
 
     const cargarProductos = async () => {
-        const productosRef = collection(db, "productos"); // Ajustar "productos" al nombre de tu colección
+        const productosRef = collection(db, "productos");
         const resp = await getDocs(productosRef);
         setProductos(
-            resp.docs.map((doc) => ({ ...doc.data(), firebaseId: doc.id })) // Guardamos el ID de Firebase en otra propiedad
+            resp.docs.map((doc) => ({ ...doc.data(), firebaseId: doc.id }))
         );
     };
 
+    const manejarCancelar = () => {
+        setDatosForm(estadoInicialForm);
+        setImagenFile(null);
+        setProductoAEditar(null);
+    };
 
     useEffect(() => {
         cargarProductos();
     }, []);
 
-
-
     const handleDelete = async (id) => {
-        const confirmacion = window.confirm("¿Está seguro de que desea eliminar este producto ? ");
+        const confirmacion = window.confirm("¿Está seguro de que desea eliminar este producto?");
         if (confirmacion) {
             const docRef = doc(db, "productos", id);
             await deleteDoc(docRef);
-            // Actualizamos el estado local para reflejar el cambio en la UI inmediatamente.
             setProductos(productos.filter(prod => prod.firebaseId !== id));
             alert("Producto eliminado.");
         }
     };
 
-
-    // En src/Gestion.jsx
     useEffect(() => {
         if (productoAEditar) {
             setDatosForm(productoAEditar);
@@ -165,9 +152,7 @@ const Gestion = () => {
     }, [productoAEditar]);
 
     return (
-
-        <div>
-
+        <div className={styles.gestionContainer}>
             <h2>Gestión de Productos</h2>
             <hr />
             <FormularioProductos
@@ -177,24 +162,52 @@ const Gestion = () => {
                 manejarCambioImagen={manejarCambioImagen}
                 modoEdicion={modoEdicion}
                 loading={cargando}
+                manejarCancelar={manejarCancelar}
             />
             <hr />
             <h3>Lista de Productos</h3>
-            <ul>
+
+            {/* Grilla CSS Grid */}
+            <div className={styles.productosGrid}>
                 {productos.map((prod) => (
-                    // 1. Usamos firebaseId como clave única para React
-                    <li key={prod.firebaseId}>
-                        {prod.nombre} - ${prod.precio}
+                    <div key={prod.firebaseId} className={styles.productoCard}>
 
-                        <button onClick={() => manejarEditar(prod)}>Editar</button>
+                        {prod.imagen && (
+                            <img
+                                src={prod.imagen}
+                                alt={prod.nombre}
+                                className={styles.productoImagen}
+                            />
+                        )}
 
-                        {/* 2. CORRECCIÓN AQUÍ: Pasamos prod.firebaseId en lugar de prod.id */}
-                        <button onClick={() => handleDelete(prod.firebaseId)}>Eliminar</button>
-                    </li>
+                        <div className={styles.productoInfo}>
+                            <h4 className={styles.productoTitulo}>{prod.nombre}</h4>
+                            <p className={styles.productoPrecio}>${prod.precio}</p>
+                            <p className={styles.productoDetalles}>
+                                Stock: {prod.stock} | Cat: {prod.categoria}
+                            </p>
+                        </div>
+
+                        <div className={styles.productoAcciones}>
+                            <button
+                                className={`btn ${styles.btnEditar}`}
+                                onClick={() => manejarEditar(prod)}
+                            >
+                                Editar
+                            </button>
+                            <button
+                                className={`btn ${styles.btnEliminar}`}
+                                onClick={() => handleDelete(prod.firebaseId)}
+                            >
+                                Eliminar
+                            </button>
+                        </div>
+
+                    </div>
                 ))}
-            </ul>
+            </div>
         </div>
     );
 };
 
-export default Gestion;
+export default GestionProductos;

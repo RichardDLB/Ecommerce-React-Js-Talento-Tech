@@ -1,5 +1,5 @@
 import { useCart } from '../../context/ContextCarrito';
-import React from 'react';
+import 'react';
 import { Link } from 'react-router-dom'; // Importamos Link para la navegación
 import styles from "./Carrito.module.css";
 
@@ -45,7 +45,7 @@ const Carrito = () => {
             <h3>Total a pagar: ${getCartTotal()}</h3>
             <div className={styles.accionesCarrito}>
                 <button onClick={clearCart} className="btn">Vaciar Carrito</button>
-                < Link to="/" onClick={() => alert("Gracias por comprar")} className="btn">
+                <Link to="/" onClick={() => alert("Gracias por comprar")} className="btn">
                     Finalizar Compra
                 </Link>
             </div>

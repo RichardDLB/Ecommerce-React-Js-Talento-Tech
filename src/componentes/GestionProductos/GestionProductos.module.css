@@ -1,0 +1,110 @@
+/* src/componentes/Gestion/GestionProductos.module.css */
+
+.gestionContainer {
+    padding: var(--spacing-medium);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Grilla adaptable con CSS Grid */
+.productosGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-medium);
+    margin-top: var(--spacing-medium);
+}
+
+/* Tarjeta de producto */
+.productoCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-medium);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.productoCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 16px rgba(238, 255, 0, 0.15);
+}
+
+/* Imagen del producto */
+.productoImagen {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: calc(var(--border-radius) - 4px);
+    margin-bottom: var(--spacing-small);
+    border: 1px solid var(--border-color);
+}
+
+/* Información */
+.productoInfo {
+    flex-grow: 1;
+    margin-bottom: var(--spacing-medium);
+}
+
+.productoTitulo {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-small);
+}
+
+.productoPrecio {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: var(--spacing-small);
+}
+
+.productoDetalles {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+/* Contenedor de botones */
+.productoAcciones {
+    display: flex;
+    gap: var(--spacing-small);
+}
+
+/* Botón Editar (Usa el amarillo primario) */
+.btnEditar {
+    flex: 1;
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.btnEditar:hover {
+    background-color: var(--hover-color);
+}
+
+/* Botón Eliminar (Borde rojo con fondo transparente) */
+.btnEliminar {
+    flex: 1;
+    background-color: transparent;
+    color: #ff5555;
+    border: 1px solid #ff5555;
+}
+
+.btnEliminar:hover {
+    background-color: #ff5555;
+    color: var(--text-color);
+}
+
+/* src/componentes/Gestion/GestionProductos.module.css */
+
+.gestionContainer hr {
+    border: none;
+    border-top: 2px solid var(--primary-color, #ffd700);
+    margin: 24px 0;
+    opacity: 1; /* Asegura que mantenga la opacidad total en navegadores modernos */
+}

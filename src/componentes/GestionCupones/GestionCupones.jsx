@@ -146,12 +146,20 @@ function GestionCupones() {
                         <p><strong>Código:</strong> {cupon.codigo}</p>
                         <p><strong>Descuento:</strong> {cupon.descuento}%</p>
 
-                        <button onClick={() => activarEdicion(cupon)} >
-                            Editar
-                        </button>
-                        <button onClick={() => eliminarCupon(cupon.id)} >
-                            Eliminar
-                        </button>
+                        {/* CONTENEDOR FLEX PARA CENTRAR Y SEPARAR LOS BOTONES */}
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            gap: '15px',
+                            marginTop: '10px'
+                        }}>
+                            <button onClick={() => activarEdicion(cupon)}>
+                                Editar
+                            </button>
+                            <button onClick={() => eliminarCupon(cupon.id)}>
+                                Eliminar
+                            </button>
+                        </div>
                     </div>
                 ))
             )}

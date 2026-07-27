@@ -1,0 +1,7 @@
+.gestionFooter {
+    border: none;
+    border-top: 2px solid var(--primary-color, #ffd700);
+    margin: 24px 0;
+    opacity: 1;
+    /* Asegura que mantenga la opacidad total en navegadores modernos */
+}
